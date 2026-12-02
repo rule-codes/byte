@@ -25,7 +25,6 @@ let package = Package(
         .trait(name: "Collection", description: "Absorbed Collection integration"),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/bit-pattern", branch: "main"),
 
         .package(url: "https://github.com/rule-codes/ownership", branch: "main"),
 
@@ -59,7 +58,7 @@ let package = Package(
             name: "Decision Byte Bit Tests",
             dependencies: [
                 .target(name: "Byte"), .product(name: "Bit", package: "bit"),
-                .product(name: "Bit Pattern", package: "bit-pattern"),
+                .product(name: "Bit Pattern", package: "bit"),
             ],
             path: "Tests/Decision Byte Bit Tests"
         ),
@@ -67,7 +66,7 @@ let package = Package(
         .target(
             name: "Byte",
             dependencies: [
-                .product(name: "Bit Pattern", package: "bit-pattern"),
+                .product(name: "Bit Pattern", package: "bit"),
 
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Carrier", package: "carrier"),
