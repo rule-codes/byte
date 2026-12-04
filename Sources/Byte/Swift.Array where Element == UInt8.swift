@@ -9,3 +9,13 @@ extension Swift.Array where Element == UInt8 {
         self = bytes.map(\.bitPattern)
     }
 }
+
+extension Swift.Sequence where Element == Byte {
+
+    /// The bit pattern of each byte, in order, computed as it is read.
+    @available(*, deprecated, message: "rewrite: lazy.map(\\.bitPattern)")
+    @inlinable
+    public var bitPatterns: Swift.LazyMapSequence<Self, UInt8> {
+        lazy.map(\.bitPattern)
+    }
+}
