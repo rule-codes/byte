@@ -51,7 +51,8 @@
     where Element: Carrier.`Protocol` & Equatable, Element.Underlying == UInt8 {
 
         @inlinable
-
+        // swift-linter:disable:next compound identifier
+        // REASON: mirrors Swift.Collection.firstIndex(of:), for a needle of several elements.
         public func firstIndex<C: Swift.Collection>(of needle: C) -> Index?
         where C.Element == Element {
             guard !needle.isEmpty else { return startIndex }
@@ -79,7 +80,6 @@
         }
 
         @inlinable
-
         public func contains<C: Swift.Collection>(_ needle: C) -> Bool
         where C.Element == Element {
             firstIndex(of: needle) != nil

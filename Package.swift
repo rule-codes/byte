@@ -12,11 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Byte", targets: ["Byte"]),
-
-        .library(name: "Byte Foundation Integration", targets: ["Byte Foundation Integration"]),
-        .library(name: "Byte Test Support", targets: ["Byte Test Support"]),
-        .library(name: "Byte Collection Test Support", targets: ["Byte Collection Test Support"]),
+        .library(name: "Byte", targets: ["Byte"])
     ],
     traits: [
         .trait(name: "BitPattern", description: "BitPattern integration"),
@@ -80,27 +76,11 @@ let package = Package(
             path: "Sources/Byte"
         ),
 
-        .target(
-            name: "Byte Foundation Integration",
-            dependencies: [
-                .target(name: "Byte")
-            ],
-            path: "Sources/Byte Foundation Integration"
-        ),
-        .target(
-            name: "Byte Test Support",
-            dependencies: [
-                .target(name: "Byte")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Byte Tests",
             dependencies: [
                 .target(name: "Byte"),
                 .product(name: "Bit", package: "bit"),
-                .target(name: "Byte Test Support"),
-                .target(name: "Byte Foundation Integration"),
             ],
             path: "Tests/Byte Tests"
         ),
@@ -114,20 +94,12 @@ let package = Package(
         .testTarget(
             name: "Absorbed swift-byte-collection Byte Collection Tests",
             dependencies: [
-                .target(name: "Byte"), .target(name: "Byte Collection Test Support"),
+                .target(name: "Byte"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Collection", package: "collection"),
                 .product(name: "Iterator", package: "iterator"),
             ],
             path: "Tests/Absorbed/swift-byte-collection/Byte Collection Tests"
-        ),
-        .target(
-            name: "Byte Collection Test Support",
-            dependencies: [
-                .target(name: "Byte"),
-                .product(name: "Carrier", package: "carrier"),
-            ],
-            path: "Tests/Absorbed/swift-byte-collection/Support"
         ),
     ],
     swiftLanguageModes: [.v6]

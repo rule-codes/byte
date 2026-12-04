@@ -1,6 +1,6 @@
 #if Collection
     import Carrier
-    import Byte_Collection_Test_Support
+    import Byte
     import Testing
 
     extension Byte {

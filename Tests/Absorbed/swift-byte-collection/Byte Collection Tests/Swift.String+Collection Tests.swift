@@ -1,6 +1,6 @@
 #if Collection
     import Carrier
-    import Byte_Collection_Test_Support
+    import Byte
     import Collection
     import Iterator
     import Testing
@@ -24,24 +24,24 @@
         }
     }
 
-    enum `Collection.Protocol+utf8String Tests` {}
+    enum `Swift.String+Collection Tests` {}
 
-    extension `Collection.Protocol+utf8String Tests` {
+    extension `Swift.String+Collection Tests` {
         @Suite
-        struct `Collection.Protocol utf8String Tests` {
+        struct `Strings decode a borrowing collection of bytes as UTF8` {
             @Suite struct Unit {}
             @Suite struct `Edge Case` {}
             @Suite struct Integration {}
         }
     }
 
-    extension `Collection.Protocol+utf8String Tests`.`Collection.Protocol utf8String Tests`.Unit {
+    extension `Swift.String+Collection Tests`.`Strings decode a borrowing collection of bytes as UTF8`.Unit {
         @Test
-        func `decodes a byte-collection of "hi" to the Swift.String "hi"`() {
+        func `decodes a byte-collection of "hi" to the string "hi"`() {
             let bytes: [Byte] = [Byte(bitPattern: 0x68), Byte(bitPattern: 0x69)]
             let collection = ByteSource(bytes: bytes)
 
-            #expect(collection.utf8String == "hi")
+            #expect(String(utf8: collection) == "hi")
         }
 
         @Test
@@ -52,16 +52,16 @@
             ]
             let collection = ByteSource(bytes: bytes)
 
-            #expect(collection.utf8String == "Aé")
+            #expect(String(utf8: collection) == "Aé")
         }
     }
 
-    extension `Collection.Protocol+utf8String Tests`.`Collection.Protocol utf8String Tests`.`Edge Case` {
+    extension `Swift.String+Collection Tests`.`Strings decode a borrowing collection of bytes as UTF8`.`Edge Case` {
         @Test
         func `empty byte-collection decodes to the empty string`() {
             let collection = ByteSource(bytes: [])
 
-            #expect(collection.utf8String.isEmpty)
+            #expect(String(utf8: collection).isEmpty)
         }
     }
 #endif

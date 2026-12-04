@@ -4,6 +4,9 @@
     import Bit_Pattern
     import Testing
 
+    /// The eight typed bit positions, least significant first.
+    private let positions: [Index<Bit>.Bounded<8>] = [0, 1, 2, 3, 4, 5, 6, 7]
+
     extension Byte {
         @Suite struct `Bit Test` {}
     }
@@ -35,7 +38,7 @@
         @Test
         func `subscript over all-zero byte yields zero everywhere`() {
             let byte: Byte = Byte(bitPattern: 0x00)
-            (0..<8).forEach { index in
+            positions.forEach { index in
                 #expect(byte[index] == .zero)
             }
         }
@@ -43,7 +46,7 @@
         @Test
         func `subscript over all-ones byte yields one everywhere`() {
             let byte: Byte = Byte(bitPattern: 0xFF)
-            (0..<8).forEach { index in
+            positions.forEach { index in
                 #expect(byte[index] == .one)
             }
         }
@@ -52,8 +55,8 @@
         func `subscript matches raw shift-and-mask for every byte and position`() {
             (UInt8.min...UInt8.max).forEach { value in
                 let byte = Byte(value)
-                (0..<8).forEach { index in
-                    let expected: Bit = (value >> UInt8(index)) & 1 == 1 ? .one : .zero
+                positions.enumerated().forEach { shift, index in
+                    let expected: Bit = (value >> UInt8(shift)) & 1 == 1 ? .one : .zero
                     #expect(byte[index] == expected)
                 }
             }
@@ -88,9 +91,9 @@
             (UInt8.min...UInt8.max).forEach { value in
                 let byte = Byte(value)
                 var reconstructed: UInt8 = 0
-                (0..<8).forEach { index in
+                positions.enumerated().forEach { shift, index in
                     if byte[index] == .one {
-                        reconstructed |= UInt8(1) << UInt8(index)
+                        reconstructed |= UInt8(1) << UInt8(shift)
                     }
                 }
                 #expect(reconstructed == value)
@@ -102,7 +105,7 @@
             (UInt8.min...UInt8.max).forEach { value in
                 let byte = Byte(value)
                 var ones = 0
-                (0..<8).forEach { index in
+                positions.forEach { index in
                     if byte[index] == .one {
                         ones += 1
                     }
