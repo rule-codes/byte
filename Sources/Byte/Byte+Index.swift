@@ -39,16 +39,16 @@ extension Byte {
     }
 }
 
-extension Tagged where Tag == Bit, Underlying == Ordinal.Finite<8> {
+extension Tagged where Tag == Bit, Underlying == Finite.Ordinal<8> {
 
     @inlinable
     public static var first: Self {
-        Self(_unchecked: Ordinal.Finite<8>(_unchecked: 0))
+        Self(_unchecked: Finite.Ordinal<8>.init(_unchecked: Ordinal(UInt(0))))
     }
 
     @inlinable
     public static var last: Self {
-        Self(_unchecked: Ordinal.Finite<8>(_unchecked: 7))
+        Self(_unchecked: Finite.Ordinal<8>.init(_unchecked: Ordinal(UInt(7))))
     }
 }
 
@@ -58,7 +58,7 @@ extension Byte {
         _ position: Int
     ) -> Index<Bit>.Bounded<8> {
         Index<Bit>.Bounded<8>(
-            _unchecked: Ordinal.Finite<8>(_unchecked: position)
+            _unchecked: Finite.Ordinal<8>.init(_unchecked: Ordinal(UInt(position)))
         )
     }
 }

@@ -119,7 +119,7 @@
         @Test
         func `bits mask supports bitwise queries`() {
             let byte: Byte = Byte(bitPattern: 0b0000_1111)
-            let lowNibble = Bit.Pattern<UInt8>.Mask.lowBits(4)
+            let lowNibble = Bit.Pattern<UInt8>.Mask.low(Index<Bit>.Count(UInt(4)))
             #expect(byte.bits.contains(lowNibble))
             #expect(byte.bits.intersects(lowNibble))
         }
