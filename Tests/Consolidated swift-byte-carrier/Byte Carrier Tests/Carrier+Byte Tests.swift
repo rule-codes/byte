@@ -92,7 +92,7 @@ extension `Byte Tests`.`Carrier+Byte Test`.Integration {
 
     @Test
     func `round-trip preserves all UInt8 values`() {
-        (UInt8.min...UInt8.max).forEach { i in
+        for i in UInt8.min...UInt8.max {
             #expect(UInt8(i.byte) == i)
         }
     }

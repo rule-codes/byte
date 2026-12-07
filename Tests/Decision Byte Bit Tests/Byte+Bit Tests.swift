@@ -53,9 +53,9 @@
 
         @Test
         func `subscript matches raw shift-and-mask for every byte and position`() {
-            (UInt8.min...UInt8.max).forEach { value in
+            for value in UInt8.min...UInt8.max {
                 let byte = Byte(value)
-                positions.enumerated().forEach { shift, index in
+                for (shift, index) in positions.enumerated() {
                     let expected: Bit = (value >> UInt8(shift)) & 1 == 1 ? .one : .zero
                     #expect(byte[index] == expected)
                 }
@@ -79,7 +79,7 @@
 
         @Test
         func `bits popcount matches nonzeroBitCount for every byte`() {
-            (UInt8.min...UInt8.max).forEach { value in
+            for value in UInt8.min...UInt8.max {
                 #expect(Byte(value).bits.popcount == value.nonzeroBitCount)
             }
         }
@@ -88,10 +88,10 @@
     extension Byte.`Bit Test`.Integration {
         @Test
         func `subscript reconstructs the byte by folding the eight bits`() {
-            (UInt8.min...UInt8.max).forEach { value in
+            for value in UInt8.min...UInt8.max {
                 let byte = Byte(value)
                 var reconstructed: UInt8 = 0
-                positions.enumerated().forEach { shift, index in
+                for (shift, index) in positions.enumerated() {
                     if byte[index] == .one {
                         reconstructed |= UInt8(1) << UInt8(shift)
                     }
@@ -102,7 +102,7 @@
 
         @Test
         func `bits popcount equals subscript-counted ones`() {
-            (UInt8.min...UInt8.max).forEach { value in
+            for value in UInt8.min...UInt8.max {
                 let byte = Byte(value)
                 var ones = 0
                 positions.forEach { index in
