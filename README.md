@@ -1,6 +1,6 @@
 # byte
 
-Use this package when a value is an octet of data rather than a small number: wire formats, parsers and buffers that should not admit integer arithmetic by accident. Start from `Byte`, which wraps a `UInt8` bit pattern and addresses its eight bits as `Bit` values through `Index<Bit>.Bounded<8>`. For bitwise masks and population counts over the same octet, enable the `BitPattern` trait and use `bits`, a `Bit.Pattern<UInt8>.Mask` from swift-bit-pattern; to give your own `UInt8`-backed type the same conversions, conform it to `Carrier.Protocol`.
+Use this package when a value is an octet of data rather than a small number: wire formats, parsers and buffers that should not admit integer arithmetic by accident. Start from `Byte`, which wraps a `UInt8` bit pattern and addresses its eight bits as `Bit` values through `Index<Bit>.Bounded<8>`. For bitwise masks and population counts over the same octet, enable the `BitPattern` trait and use `bits`, a `Bit.Pattern<UInt8>.Mask` from Bit Pattern; to give your own `UInt8`-backed type the same conversions, conform it to `Carrier.Protocol`.
 
 ## Laws
 
