@@ -5,25 +5,25 @@ enum `Swift.Array+Byte Tests` {}
 
 extension `Swift.Array+Byte Tests` {
     @Suite
-    struct `Byte array literals preserve UTF8 string contents` {
+    struct `Byte arrays built from UTF8 strings preserve their contents` {
 
         @Test
-        func `a string literal spells its UTF-8 bytes`() {
-            let bytes: [Byte] = "OK"
+        func `a string gives its UTF-8 bytes`() {
+            let bytes = [Byte](utf8: "OK")
 
             #expect(bytes == [Byte(bitPattern: 0x4F), Byte(bitPattern: 0x4B)])
         }
 
         @Test
-        func `an empty literal is an empty array`() {
-            let bytes: [Byte] = ""
+        func `an empty string gives an empty array`() {
+            let bytes = [Byte](utf8: "")
 
             #expect(bytes.isEmpty)
         }
 
         @Test
-        func `a literal round-trips through the UTF-8 decoding initialiser`() {
-            let bytes: [Byte] = "GET / HTTP/1.1"
+        func `a string round-trips through the UTF-8 decoding initialiser`() {
+            let bytes = [Byte](utf8: "GET / HTTP/1.1")
 
             #expect(String(decoding: bytes, as: UTF8.self) == "GET / HTTP/1.1")
         }
