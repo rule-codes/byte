@@ -24,9 +24,6 @@ extension Swift.String {
 #if Collection
     extension Swift.String {
 
-        /// The text that `bytes` encodes in UTF-8; an invalid sequence becomes U+FFFD.
-        ///
-        /// The inverse of `[Byte](utf8:)`, for a borrowing `Collection.Protocol` of bytes.
         @inlinable
         public init<Bytes: Collection.`Protocol` & ~Copyable>(utf8 bytes: borrowing Bytes)
         where Bytes.Element == Byte {

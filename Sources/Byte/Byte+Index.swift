@@ -25,11 +25,11 @@ extension Byte {
         _ index: Index<Bit>.Bounded<8>
     ) -> Bit {
         get {
-            let position = UInt8(index.underlying.underlying.rawValue)
+            let position = UInt8(truncatingIfNeeded: UInt64(index.underlying.underlying))
             return storage &>> position & 1 == 0 ? .zero : .one
         }
         set {
-            let position = UInt8(index.underlying.underlying.rawValue)
+            let position = UInt8(truncatingIfNeeded: UInt64(index.underlying.underlying))
             let mask: UInt8 = 1 &<< position
             switch newValue {
             case .zero: storage &= ~mask

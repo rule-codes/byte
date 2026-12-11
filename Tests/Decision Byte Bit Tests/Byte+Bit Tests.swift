@@ -4,7 +4,6 @@
     import Bit_Pattern
     import Testing
 
-    /// The eight typed bit positions, least significant first.
     private let positions: [Index<Bit>.Bounded<8>] = [0, 1, 2, 3, 4, 5, 6, 7]
 
     extension Byte {
