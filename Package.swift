@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Byte", targets: ["Byte"])
+        .library(name: "Byte", targets: ["Byte"]),
+        .library(name: "Byte Test Support", targets: ["Byte Test Support"]),
     ],
     traits: [
         .trait(name: "BitPattern", description: "BitPattern integration"),
@@ -66,11 +67,19 @@ let package = Package(
             ],
             path: "Sources/Byte"
         ),
+        .target(
+            name: "Byte Test Support",
+            dependencies: [
+                .target(name: "Byte")
+            ],
+            path: "Tests/Support"
+        ),
 
         .testTarget(
             name: "Byte Tests",
             dependencies: [
                 .target(name: "Byte"),
+                .target(name: "Byte Test Support"),
                 .product(name: "Bit", package: "bit"),
                 .product(name: "Bit Pattern", package: "bit"),
                 .product(name: "Carrier", package: "carrier"),
