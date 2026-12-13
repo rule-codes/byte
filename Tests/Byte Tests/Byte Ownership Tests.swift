@@ -2,8 +2,11 @@
     import Byte
     import Testing
 
-    @Suite
-    struct Byte_Ownership_Tests {
+    extension Byte {
+        @Suite struct `Borrow Test` {}
+    }
+
+    extension Byte.`Borrow Test` {
 
         @Test
         func `Byte conforms to Ownership.Borrow.Protocol`() {

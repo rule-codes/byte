@@ -14,8 +14,6 @@ private func carrierUnderlying<Value: Carrier.`Protocol`>(_ value: Value) -> Val
     value.underlying
 }
 
-enum `Byte Tests` {}
-
 extension `Byte Tests` {
     @Suite struct `Carrier+Byte Test` {}
 }

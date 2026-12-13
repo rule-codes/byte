@@ -50,15 +50,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iterator", branch: "main"),
     ],
     targets: [
-        .testTarget(
-            name: "Decision Byte Bit Tests",
-            dependencies: [
-                .target(name: "Byte"), .product(name: "Bit", package: "bit"),
-                .product(name: "Bit Pattern", package: "bit"),
-            ],
-            path: "Tests/Decision Byte Bit Tests"
-        ),
-
         .target(
             name: "Byte",
             dependencies: [
@@ -81,25 +72,12 @@ let package = Package(
             dependencies: [
                 .target(name: "Byte"),
                 .product(name: "Bit", package: "bit"),
-            ],
-            path: "Tests/Byte Tests"
-        ),
-        .testTarget(
-            name: "Consolidated Byte Carrier Tests",
-            dependencies: [
-                .target(name: "Byte"), .product(name: "Carrier", package: "carrier"),
-            ],
-            path: "Tests/Consolidated swift-byte-carrier"
-        ),
-        .testTarget(
-            name: "Absorbed swift-byte-collection Byte Collection Tests",
-            dependencies: [
-                .target(name: "Byte"),
+                .product(name: "Bit Pattern", package: "bit"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Collection", package: "collection"),
                 .product(name: "Iterator", package: "iterator"),
             ],
-            path: "Tests/Absorbed/swift-byte-collection/Byte Collection Tests"
+            path: "Tests/Byte Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

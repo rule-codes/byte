@@ -7,7 +7,7 @@
         @Test
         func `Swift.Array.init(utf8:) allocates the array it returns`() {
             Self.record("Swift.Array.init(utf8:)", expected: 1) {
-                Benchmark.consume(Swift.Array<Byte>(utf8: "a"))
+                Benchmark.consume([Byte](utf8: "a"))
             }
         }
     }
