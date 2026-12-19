@@ -1,5 +1,6 @@
 import Bit
 import Byte
+import Finite
 import Testing
 
 extension `Byte Tests`.`Bytes preserve all eight bits through construction and indexing`
