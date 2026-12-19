@@ -1,4 +1,5 @@
 @_exported public import Bit
+@_exported public import Bit_Pattern
 @_exported public import Finite
 @_exported public import Index
 @_exported public import Ordinal

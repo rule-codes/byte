@@ -82,9 +82,10 @@ extension `Byte Tests`.`Carrier+Byte Test`.Integration {
     }
 
     @Test
-    func `UInt8 byte composes with bitwise operations`() {
+    func `UInt8 byte composes with bit operations through its mask`() {
         let raw: UInt8 = 0xAB
-        let result = raw.byte & Byte(0xF0)
+        var result = raw.byte
+        result.bits &= Byte(0xF0).bits
         #expect(result == Byte(0xA0))
     }
 

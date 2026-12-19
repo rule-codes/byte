@@ -16,8 +16,6 @@ let package = Package(
         .library(name: "Byte Test Support", targets: ["Byte Test Support"]),
     ],
     traits: [
-        .trait(name: "BitPattern", description: "BitPattern integration"),
-
         .trait(name: "Ownership", description: "Borrowed byte access through a read-only span"),
         .trait(name: "Collection", description: "Absorbed Collection integration"),
     ],

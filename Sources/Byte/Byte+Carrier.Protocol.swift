@@ -1,6 +1,6 @@
 public import Carrier
 
-extension Byte: Carrier.Bitwise.`Protocol` {
+extension Byte: Carrier.`Protocol` {
 
     public typealias Underlying = UInt8
 

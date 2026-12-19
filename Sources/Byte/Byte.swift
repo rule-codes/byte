@@ -1,4 +1,5 @@
 public import Bit
+public import Bit_Pattern
 public import Finite
 public import Index
 public import Ordinal
@@ -82,13 +83,10 @@ extension Byte: Swift.Equatable {}
 
 extension Byte: Swift.Hashable {}
 
-#if BitPattern
-    public import Bit_Pattern
-
-    extension Byte {
-        @inlinable
-        public var bits: Bit.Pattern<UInt8>.Mask {
-            Bit.Pattern<UInt8>.Mask(underlying)
-        }
+extension Byte {
+    @inlinable
+    public var bits: Bit.Pattern<UInt8>.Mask {
+        get { Bit.Pattern<UInt8>.Mask(bitPattern) }
+        set { self = Byte(bitPattern: newValue.underlying) }
     }
-#endif
+}
