@@ -1,13 +1,39 @@
 # byte
 
-Use this package when a value is an octet of data rather than a small number: wire formats, parsers and buffers that should not admit integer arithmetic by accident. Start from `Byte`, which wraps a `UInt8` bit pattern and addresses its eight bits as `Bit` values through `Index<Bit>.Bounded<8>`. For bitwise masks and population counts over the same octet, use `bits`, a `Bit.Pattern<UInt8>.Mask` from Bit Pattern; to give your own `UInt8`-backed type the same conversions, conform it to `Carrier.Protocol`.
+Use this package when a value is an octet of data rather than a small number: wire formats, parsers and buffers that should not admit integer arithmetic by accident.
 
-## Laws
+Class: atom.
 
-- Bit positions count from the least significant bit: position 0 and `.first` are the 2⁰ bit, position 7 and `.last` are the 2⁷ bit. Reading every position and rebuilding the `Byte` from them returns the original for all 256 bit patterns.
-- Two `Byte` values are equal exactly when their bit patterns are equal; every one of the 256 patterns is a distinct value.
-- A `[Byte]` or `Swift.ArraySlice<Byte>` string literal holds the UTF-8 encoding of the literal, byte for byte.
-- `String(decoding:as:)` over `Byte` values never fails: each ill-formed UTF-8 sequence becomes U+FFFD, and a zero byte stays U+0000. `String(validating:as:)` returns `nil` on any ill-formed sequence instead. `utf8String` decodes the same way as `String(decoding:as:)`.
-- `bytes.bitPatterns` and `[Byte](bitPatterns:)` are inverses: every octet keeps its position and bit pattern, so `Data(bytes.bitPatterns)` and `[Byte](bitPatterns: data)` convert without loss.
-- Under the `Ownership` trait, the borrowed form of a `Byte` is a one-element `Swift.Span<Byte>`.
-- Under the `Collection` trait, `String(utf8:)` over a `Collection.Protocol` of `Byte` decodes as `String(decoding:as:)` does. `trimming` and `firstIndex(of:)` over any collection are in collection.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/byte", branch: "main")`
+- `.product(name: "Byte", package: "byte")`
+- `.product(name: "Byte Test Support", package: "byte")`
+
+## Products
+
+- `Byte` (library)
+- `Byte Test Support` (library)
+
+## Traits
+
+- `Ownership`
+- `Collection`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Byte
+
+- `Byte` (struct)
+- `Byte.Borrowed` (typealias)
+- `Byte.Underlying` (typealias)
