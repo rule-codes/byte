@@ -9,7 +9,8 @@ extension Swift.String {
         decoding bytes: some Swift.Sequence<Byte>,
         as encoding: Swift.UTF8.Type
     ) {
-        self.init(decoding: bytes.lazy.map { $0.bitPattern }, as: encoding)
+        let contiguous = bytes.withContiguousStorageIfAvailable { unsafe Self(decoding: UnsafeRawBufferPointer($0), as: encoding) }
+        self = contiguous ?? Self(decoding: bytes.lazy.map { $0.bitPattern }, as: encoding)
     }
 
     @inlinable

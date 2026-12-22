@@ -67,4 +67,10 @@ extension `Byte Tests`.`Strings decode byte sequences as UTF8`
         #expect(fromByte == fromUInt8)
         #expect(fromByte == "Hello")
     }
+
+    @Test
+    func `A sequence without contiguous storage decodes as its array does`() {
+        let bytes = [Byte](utf8: "a text too long for a small string, é")
+        #expect(String(decoding: bytes.lazy.map(\.self), as: UTF8.self) == String(decoding: bytes, as: UTF8.self))
+    }
 }
