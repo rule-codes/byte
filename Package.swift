@@ -23,6 +23,7 @@ let package = Package(
 
         .package(url: "https://github.com/rule-codes/ownership", branch: "main"),
 
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/carrier", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/bit",
@@ -55,6 +56,7 @@ let package = Package(
                 .product(name: "Bit Pattern", package: "bit"),
 
                 .product(name: "Ownership", package: "ownership"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Bit", package: "bit"),
                 .product(name: "Index", package: "index"),
@@ -80,8 +82,10 @@ let package = Package(
                 .target(name: "Byte Test Support"),
                 .product(name: "Bit", package: "bit"),
                 .product(name: "Bit Pattern", package: "bit"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Collection", package: "collection"),
+                .product(name: "Finite", package: "finite"),
                 .product(name: "Iterator", package: "iterator"),
             ],
             path: "Tests/Byte Tests"
