@@ -20,6 +20,14 @@
         }
 
         @Test
+        func `Swift.Array.init(bitPatterns:) of bytes allocates the array it returns`() {
+            let bytes = [Byte](utf8: "a")
+            Self.record("Swift.Array.init(bitPatterns: some Swift.Sequence<Byte>)", expected: 1) {
+                Benchmark.consume([UInt8](bitPatterns: bytes))
+            }
+        }
+
+        @Test
         func `Swift.String.init(decoding:as:) copies contiguous bytes once, into the string`() {
             let bytes = [Byte](utf8: "a text too long for a small string")
             Self.record("Swift.String.init(decoding:as:)", expected: 1) {

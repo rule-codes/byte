@@ -18,7 +18,15 @@ extension Swift.String {
         validating bytes: some Swift.Collection<Byte>,
         as encoding: Swift.UTF8.Type
     ) {
-        self.init(validating: bytes.lazy.map { $0.bitPattern }, as: encoding)
+        let contiguous = bytes.withContiguousStorageIfAvailable { patterns in
+            unsafe patterns.withMemoryRebound(to: UInt8.self) { unsafe Self(validating: $0, as: encoding) }
+        }
+        if let validated = contiguous {
+            guard let validated else { return nil }
+            self = validated
+        } else {
+            self.init(validating: bytes.lazy.map { $0.bitPattern }, as: encoding)
+        }
     }
 }
 
