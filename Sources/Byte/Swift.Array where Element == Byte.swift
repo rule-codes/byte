@@ -12,7 +12,10 @@ extension Swift.Array where Element == Byte {
     public init<BitPatterns>(bitPatterns: BitPatterns)
     where BitPatterns: Swift.Collection<UInt8> {
         let contiguous = bitPatterns.withContiguousStorageIfAvailable { patterns in
-            unsafe patterns.map(Byte.init(bitPattern:))
+            unsafe [Byte](unsafeUninitializedCapacity: patterns.count) { buffer, count in
+                unsafe UnsafeMutableRawBufferPointer(buffer).copyMemory(from: UnsafeRawBufferPointer(patterns))
+                count = patterns.count
+            }
         }
         self = contiguous ?? bitPatterns.map(Byte.init(bitPattern:))
     }
