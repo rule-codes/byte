@@ -28,6 +28,23 @@
         }
 
         @Test
+        func `Swift.Array.init(bitPatterns:) of bit patterns allocates the array it returns`() {
+            let patterns: [UInt8] = [1]
+            Self.record("Swift.Array.init(bitPatterns: BitPatterns)", expected: 1) {
+                Benchmark.consume([Byte](bitPatterns: patterns))
+            }
+        }
+
+        @Test
+        func `Byte.subscript(_:) reads and writes a bit in place`() {
+            var byte = Byte(bitPattern: 0)
+            Self.record("Byte.subscript(_:)", expected: 0) {
+                byte[.first] = byte[.last]
+                Benchmark.consume(byte)
+            }
+        }
+
+        @Test
         func `Swift.String.init(decoding:as:) copies contiguous bytes once, into the string`() {
             let bytes = [Byte](utf8: "a text too long for a small string")
             Self.record("Swift.String.init(decoding:as:)", expected: 1) {
