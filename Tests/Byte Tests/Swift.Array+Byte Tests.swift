@@ -47,5 +47,25 @@ extension `Swift.Array+Byte Tests` {
 
             #expect(bytes == [Byte(bitPattern: 0x41), Byte(bitPattern: 0x42), Byte(bitPattern: 0x43)])
         }
+
+        @Test
+        func `contiguous bytes, a slice included, become the same bit patterns`() {
+            let bytes = [Byte](bitPatterns: [0x4F, 0x4B, 0x21] as [UInt8])
+
+            #expect([UInt8](bitPatterns: bytes) == [0x4F, 0x4B, 0x21])
+            #expect([UInt8](bitPatterns: bytes.dropFirst()) == [0x4B, 0x21])
+        }
+
+        @Test
+        func `non-contiguous bytes become the same bit patterns`() {
+            let bytes = [Byte](bitPatterns: [0x41, 0x42, 0x43] as [UInt8])
+
+            #expect([UInt8](bitPatterns: bytes.lazy.filter { $0.bitPattern != 0x42 }) == [0x41, 0x43])
+        }
+
+        @Test
+        func `no bytes become no bit patterns`() {
+            #expect([UInt8](bitPatterns: [Byte]()).isEmpty)
+        }
     }
 }
