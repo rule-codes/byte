@@ -2,7 +2,7 @@ extension Swift.Array where Element == Byte {
 
     @inlinable
     public init(utf8 string: String) {
-        self = string.utf8.map(Byte.init(bitPattern:))
+        self.init(bitPatterns: string.utf8)
     }
 }
 
