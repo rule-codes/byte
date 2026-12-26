@@ -37,6 +37,13 @@ extension `Byte Tests`.`Strings decode byte sequences as UTF8`
         #expect(String(validating: [Byte(bitPattern: 0x80)], as: UTF8.self) == nil)
         #expect(String(validating: [Byte(bitPattern: 0x48)], as: UTF8.self) == "H")
     }
+
+    @Test
+    func `validating decode judges bytes without contiguous storage`() {
+        let text = [Byte(bitPattern: 0x48), Byte(bitPattern: 0x69)]
+        #expect(String(validating: text.lazy.map(\.self), as: UTF8.self) == "Hi")
+        #expect(String(validating: [Byte(bitPattern: 0x80)].lazy.map(\.self), as: UTF8.self) == nil)
+    }
 }
 
 extension `Byte Tests`.`Strings decode byte sequences as UTF8`
