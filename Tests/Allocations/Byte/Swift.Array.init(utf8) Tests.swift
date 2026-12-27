@@ -39,7 +39,7 @@
         func `Byte.subscript(_:) reads and writes a bit in place`() {
             var byte = Byte(bitPattern: 0)
             Self.record("Byte.subscript(_:)", expected: 0) {
-                byte[.first] = byte[.last]
+                byte[0] = byte[7]
                 Benchmark.consume(byte)
             }
         }

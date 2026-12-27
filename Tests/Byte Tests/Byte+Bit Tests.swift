@@ -17,9 +17,9 @@ extension `Byte Tests`.`Bytes preserve all eight bits through construction and i
     func `typed first index reads and writes the least significant bit`() {
         var byte = Byte(repeating: .zero)
 
-        byte[.first] = .one
+        byte[0] = .one
 
-        #expect(byte[.first] == .one)
+        #expect(byte[0] == .one)
         #expect(byte.bitPattern == 0b0000_0001)
     }
 
@@ -27,16 +27,16 @@ extension `Byte Tests`.`Bytes preserve all eight bits through construction and i
     func `typed last index reads and writes the most significant bit`() {
         var byte = Byte(repeating: .zero)
 
-        byte[.last] = .one
+        byte[7] = .one
 
-        #expect(byte[.last] == .one)
+        #expect(byte[7] == .one)
         #expect(byte.bitPattern == 0b1000_0000)
     }
 
     @Test
     func `construction consumes one Bit for each typed index`() {
         let byte = Byte { index in
-            index == .first || index == .last ? .one : .zero
+            index == 0 || index == 7 ? .one : .zero
         }
 
         #expect(byte.bitPattern == 0b1000_0001)
