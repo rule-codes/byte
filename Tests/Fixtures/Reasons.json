@@ -1,0 +1,79 @@
+[
+  {
+    "place": "Sources/Byte/Byte.swift index call",
+    "digest": "a5b033b768a586d1-d20e28d3dcc26f29",
+    "claim": "safe",
+    "reason": "The one caller of index(_:) is init(_:), whose loop hands over 0..<8, so the position is from 0 to 7 and lies in the domain of 8. The conversion to UInt takes every number of at least 0.",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.Array where Element == Byte.swift init unseen",
+    "digest": "a783d7f066b7d684-4a408de933c42eea",
+    "claim": "safe",
+    "reason": "The capacity asked is patterns.count, which is at least 0, and the closure sets count to that same patterns.count after copyMemory filled as many places, so count is within the capacity and every counted place is written.",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.Array where Element == Byte.swift init unseen",
+    "digest": "c2daa3a9805f7184-4a408de933c42eea",
+    "claim": "safe",
+    "reason": "copyMemory needs a target at least as long as its source. buffer has room for patterns.count bytes at least, the capacity asked in the line above, and Byte is a frozen struct whose one stored property is a UInt8, so a Byte has the size, stride and alignment of a UInt8, so the raw source is patterns.count bytes. The two do not overlap: the buffer is new.",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.Array where Element == UInt8.swift init unseen",
+    "digest": "00627bdb73fe7c6d-b75ba21db68f3bda",
+    "claim": "safe",
+    "reason": "The capacity asked is bytes.count, which is at least 0, and the closure sets count to that same bytes.count after copyMemory filled as many places, so count is within the capacity and every counted place is written.",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.Array where Element == UInt8.swift init unseen",
+    "digest": "c325a9f9a3a7bdd4-b75ba21db68f3bda",
+    "claim": "safe",
+    "reason": "copyMemory needs a target at least as long as its source. buffer has room for bytes.count bytes at least, the capacity asked in the line above, and Byte is a frozen struct whose one stored property is a UInt8, so a Byte has the size, stride and alignment of a UInt8, so the raw source is bytes.count bytes. The two do not overlap: the buffer is new.",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.Array where Element is Carrier.Protocol, Element.Underlying == UInt8.swift random call",
+    "digest": "1872c0dd82fbd1d9-c209d74a080b15de",
+    "claim": "safe",
+    "reason": "Element.Underlying is UInt8, so the conformances the tool names, with another Underlying, such as Ordinal, do not answer this call. In this package Byte does: its init(_:) in Byte+Carrier.Protocol.swift stores the UInt8 it is given. UInt8(truncatingIfNeeded:) takes every word.",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.RangeReplaceableCollection.swift append unseen",
+    "digest": "77f714e30e8da4a9-4a408de933c42eea",
+    "claim": "safe",
+    "reason": "withMemoryRebound(to:) needs a type of the same layout. Byte is a frozen struct whose one stored property is a UInt8, so a Byte has the size, stride and alignment of a UInt8, and the buffer holds initialized UInt8 values, each of which is a Byte. The closure only reads them, in append(contentsOf:).",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.Span where Element == UInt8.swift bytes unseen",
+    "digest": "ebd4e343192c45fa-b75ba21db68f3bda",
+    "claim": "safe",
+    "reason": "withMemoryRebound(to:) needs a type of the same layout. Byte is a frozen struct whose one stored property is a UInt8, so a Byte has the size, stride and alignment of a UInt8, and the buffer of the span holds initialized UInt8 values, each of which is a Byte. The closure hands them on as a span that cannot leave it.",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.String.swift init unseen",
+    "digest": "0c0ee97ef9fc5e5a-002843d6fac5afe0",
+    "claim": "safe",
+    "reason": "withMemoryRebound(to:) needs a type of the same layout. Byte is a frozen struct whose one stored property is a UInt8, so a Byte has the size, stride and alignment of a UInt8, and the buffer holds initialized Byte values, each of which is a UInt8. String(validating:as:) takes every sequence of bytes and gives nil for one that is not UTF-8.",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.String.swift init call",
+    "digest": "291c1393db6233f8-582ae1131d8d74a6",
+    "claim": "safe",
+    "reason": "position starts as bytes.startIndex and moves only by index(after:), and the loop condition holds it unequal to bytes.endIndex. So the subscript gets only positions of an element, which every Collection.Protocol accepts.",
+    "writer": 9698
+  },
+  {
+    "place": "Sources/Byte/Swift.RangeReplaceableCollection.swift Swift.RangeReplaceableCollection<Byte>.append unrun",
+    "digest": "cc6722421435b3e6",
+    "claim": "unreachable",
+    "reason": "Only String and Substring conform to StringProtocol, and on Linux both hold their UTF-8 in one block, so withContiguousStorageIfAvailable on string.utf8 always runs its closure and contiguous is never nil here. On Apple platforms a string bridged from an Objective-C NSString can give nil, and then this stretch appends the same bytes one by one. The optional result asks for the branch.",
+    "writer": 9698
+  }
+]
