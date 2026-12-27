@@ -10,4 +10,14 @@ extension Swift.Array where Element == UInt8 {
         }
         self = contiguous ?? bytes.map(\.bitPattern)
     }
+
+    @inlinable
+    public func matches(secret: Self) -> Bool {
+        guard count == secret.count else { return false }
+        var difference: UInt8 = 0
+        for index in indices {
+            difference |= self[index] ^ secret[index]
+        }
+        return difference == 0
+    }
 }
