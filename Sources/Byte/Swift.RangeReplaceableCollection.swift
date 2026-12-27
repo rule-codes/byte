@@ -8,7 +8,7 @@ extension Swift.RangeReplaceableCollection<Byte> {
             }
         }
         if contiguous == nil {
-            append(contentsOf: string.utf8.lazy.map(Byte.init(bitPattern:)))
+            for unit in string.utf8 { append(Byte(bitPattern: unit)) }
         }
     }
 }

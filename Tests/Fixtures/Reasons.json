@@ -43,10 +43,10 @@
   },
   {
     "place": "Sources/Byte/Swift.RangeReplaceableCollection.swift append unseen",
-    "digest": "77f714e30e8da4a9-4a408de933c42eea",
+    "digest": "4517167936983625-4a408de933c42eea",
     "claim": "safe",
     "reason": "withMemoryRebound(to:) needs a type of the same layout. Byte is a frozen struct whose one stored property is a UInt8, so a Byte has the size, stride and alignment of a UInt8, and the buffer holds initialized UInt8 values, each of which is a Byte. The closure only reads them, in append(contentsOf:).",
-    "writer": 9698
+    "writer": 10547
   },
   {
     "place": "Sources/Byte/Swift.Span where Element == UInt8.swift bytes unseen",
