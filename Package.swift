@@ -55,7 +55,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Bit Pattern", package: "bit"),
 
-                .product(name: "Ownership", package: "ownership"),
+                .product(name: "Ownership", package: "ownership", condition: .when(traits: ["Ownership"])),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Bit", package: "bit"),
@@ -63,7 +63,7 @@ let package = Package(
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
-                .product(name: "Collection", package: "collection"),
+                .product(name: "Collection", package: "collection", condition: .when(traits: ["Collection"])),
             ],
             path: "Sources/Byte"
         ),
@@ -84,9 +84,9 @@ let package = Package(
                 .product(name: "Bit Pattern", package: "bit"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Carrier", package: "carrier"),
-                .product(name: "Collection", package: "collection"),
+                .product(name: "Collection", package: "collection", condition: .when(traits: ["Collection"])),
                 .product(name: "Finite", package: "finite"),
-                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["Collection"])),
             ],
             path: "Tests/Byte Tests"
         ),
