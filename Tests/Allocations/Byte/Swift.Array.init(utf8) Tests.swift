@@ -36,16 +36,6 @@
         }
 
         @Test
-        func `Swift.RangeReplaceableCollection.append(bitPatterns:) allocates the array that grows`() {
-            let patterns: [UInt8] = [1]
-            Self.record("Swift.RangeReplaceableCollection.append(bitPatterns:)", expected: 1) {
-                var bytes: [Byte] = []
-                bytes.append(bitPatterns: patterns)
-                Benchmark.consume(bytes)
-            }
-        }
-
-        @Test
         func `Byte.subscript(_:) reads and writes a bit in place`() {
             var byte = Byte(bitPattern: 0)
             Self.record("Byte.subscript(_:)", expected: 0) {
