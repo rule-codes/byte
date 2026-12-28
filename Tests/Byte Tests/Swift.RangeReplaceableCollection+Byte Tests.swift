@@ -53,3 +53,46 @@ extension `Swift.RangeReplaceableCollection+Byte Tests` {
         }
     }
 }
+
+extension `Swift.RangeReplaceableCollection+Byte Tests` {
+    @Suite
+    struct `Appending bit patterns appends a byte for each` {
+
+        @Test
+        func `the bytes follow what the buffer already holds`() {
+            var buffer = [Byte](utf8: "Hi")
+
+            buffer.append(bitPatterns: [0, 127, 255])
+
+            #expect(buffer.map(\.bitPattern) == [72, 105, 0, 127, 255])
+        }
+
+        @Test
+        func `patterns that do not lie in one block keep their order`() {
+            var buffer = [Byte](utf8: "Hi")
+
+            buffer.append(bitPatterns: [3, 2, 1].lazy.map { (pattern: UInt8) in pattern * 2 })
+
+            #expect(buffer.map(\.bitPattern) == [72, 105, 6, 4, 2])
+        }
+
+        @Test
+        func `the memory of other values appends its bytes`() {
+            var buffer: [Byte] = []
+
+            let words: [UInt16] = [UInt16(littleEndian: 0x0201), UInt16(littleEndian: 0x0403)]
+            words.withUnsafeBytes { memory in unsafe buffer.append(bitPatterns: memory) }
+
+            #expect(buffer.map(\.bitPattern) == [1, 2, 3, 4])
+        }
+
+        @Test
+        func `no patterns append nothing`() {
+            var buffer = [Byte](utf8: "abc")
+
+            buffer.append(bitPatterns: [])
+
+            #expect(buffer == [Byte](utf8: "abc"))
+        }
+    }
+}
