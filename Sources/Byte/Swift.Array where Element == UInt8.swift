@@ -8,6 +8,6 @@ extension Swift.Array where Element == UInt8 {
                 count = bytes.count
             }
         }
-        self = contiguous ?? bytes.map(\.bitPattern)
+        self = contiguous ?? bytes.map { $0.bitPattern }
     }
 }
