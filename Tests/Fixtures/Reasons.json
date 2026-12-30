@@ -22,17 +22,17 @@
   },
   {
     "place": "Sources/Byte/Swift.Array where Element == UInt8.swift init unseen",
-    "digest": "00627bdb73fe7c6d-b75ba21db68f3bda",
+    "digest": "5b032f3bae65382c-582ae1131d8d74a6",
     "claim": "safe",
     "reason": "The capacity asked is bytes.count, which is at least 0, and the closure sets count to that same bytes.count after copyMemory filled as many places, so count is within the capacity and every counted place is written.",
-    "writer": 9698
+    "writer": 11694
   },
   {
     "place": "Sources/Byte/Swift.Array where Element == UInt8.swift init unseen",
-    "digest": "c325a9f9a3a7bdd4-b75ba21db68f3bda",
+    "digest": "b8b9e686a2e9c0f7-582ae1131d8d74a6",
     "claim": "safe",
     "reason": "copyMemory needs a target at least as long as its source. buffer has room for bytes.count bytes at least, the capacity asked in the line above, and Byte is a frozen struct whose one stored property is a UInt8, so a Byte has the size, stride and alignment of a UInt8, so the raw source is bytes.count bytes. The two do not overlap: the buffer is new.",
-    "writer": 9698
+    "writer": 11694
   },
   {
     "place": "Sources/Byte/Swift.RangeReplaceableCollection.swift append unseen",
@@ -57,7 +57,7 @@
   },
   {
     "place": "Sources/Byte/Swift.String.swift init call",
-    "digest": "f5126988dc3e0e6a-582ae1131d8d74a6",
+    "digest": "cb6bd29d1291ab41-42f0c7b337aea057",
     "claim": "safe",
     "reason": "position starts as bytes.startIndex and moves only by index(after:), and the loop condition holds it unequal to bytes.endIndex. So the subscript gets only positions of an element, which every Collection.Protocol accepts.",
     "writer": 9928
